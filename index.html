@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love you ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: monospace;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.terminal {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  opacity: .85;
+  overflow: hidden;
+}
+
+#code {
+  color: #00e5ff;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: scroll 25s linear infinite;
+}
+
+@keyframes scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+.message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: Arial, sans-serif;
+  font-size: 38px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 15px #fff, 0 0 30px #ff1744;
+  white-space: nowrap;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: translate(-50%, -50%) scale(1.12);
+    text-shadow: 0 0 30px #ff1744;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+<div id="code"></div>
+</div>
+
+<div class="message">Love you. ❤️</div>
+
+<script>
+const lines = [
+"const love = true;",
+"function happiness() {",
+"  return 'You are special ❤️';",
+"}",
+"while (love) {",
+"  console.log('I love you');",
+"}",
+"const heart = '❤️';",
+"if (you === amazing) {",
+"  console.log('Forever');",
+"}",
+"import { happiness } from 'love';",
+"let dreams = 'together';",
+"console.log('You make me happy');"
+];
+
+let code = document.getElementById("code");
+
+for(let i = 0; i < 100; i++) {
+  let line = lines[i % lines.length];
+  code.innerHTML += `<span style="color:${['#00e5ff','#ff5252','#b2ff59','#ff80ab','#ffffff'][i%5]}">${line}</span><br>`;
+}
+</script>
+
+</body>
+</html>
